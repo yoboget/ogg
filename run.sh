@@ -9,4 +9,4 @@
 
 #SBATCH --time 12:00:00
 
-srun apptainer exec --nv graph.sif python3 ./main.py
+srun apptainer exec --nv graph.sif python3 ./main.py --data_dir /scratch/data
