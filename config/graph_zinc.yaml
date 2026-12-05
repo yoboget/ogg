@@ -7,7 +7,7 @@ model:
   prior: dirichlet          # 'marginal' or 'dirichlet'
   schedule: cosine          # 'cosine', 'linear' ('sparse': dirichlet only)
   schedule_c: .5            # marginal, cosine: alpha_bar(t) = cos(pi (1 - t) / 2)^c
-  dirichlet_scale: 3.       # dirichlet: scale of alpha(t)
+  dirichlet_scale: 6.       # dirichlet: scale of alpha(t)
   input: sufficient         # 'state' or 'sufficient'
   T: 128                    # sampling steps
   order: smiles             # node ordering: 'smiles', 'wl_dfs', 'rcm', 'fiedler', 'bfs', 'random'

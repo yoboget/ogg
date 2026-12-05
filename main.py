@@ -28,7 +28,7 @@ from graph.trainer import GraphTrainer, load_graph_model
 
 def parse_args():
     parser = argparse.ArgumentParser()
-    parser.add_argument('--dataset', type=str, default='zinc', help='Name of the dataset. Available: qm9, zinc')
+    parser.add_argument('--dataset', type=str, default='qm9', help='Name of the dataset. Available: qm9, zinc')
     parser.add_argument('--data_dir', type=str, default=DATA_ROOT,
                         help='Data directory: the raw files are downloaded to <data_dir>/<dataset>/raw on first use, and '
                              'the graphs and reference statistics are cached there (default: $MOL_FORMER_DATA or ./data)')
@@ -41,13 +41,13 @@ def parse_args():
                         help='work_type sample: number of graphs to generate (default: log.n_samples_generation)')
     # noising process (model.*)
     parser.add_argument('--prior', type=str, choices=PRIORS, default='marginal',
-                        help="'marginal' (discrete diffusion to the class marginals) or 'dirichlet'")
+                        help="'dirichlet' (discrete diffusion to the class marginals) or 'dirichlet'")
     parser.add_argument('--schedule', type=str, choices=['cosine', 'linear', 'sparse'], default='cosine',
                         help="'marginal': alpha_bar(t) = cos(pi (1 - t) / 2)^schedule_c ('cosine') or t ('linear'). "
                              "'dirichlet': Dir(1 + alpha(t) z_1) with alpha(t) = -scale log(1 - t) ('cosine') or "
                              "scale t ('linear'), or Dir(z_1 + (1 - t)^scale (1 - z_1)) ('sparse')")
     parser.add_argument('--schedule_c', type=float, default=0.5, help="'marginal', cosine: the exponent c")
-    parser.add_argument('--dirichlet_scale', type=float, default=3, help="'dirichlet': the scale of the schedule")
+    parser.add_argument('--dirichlet_scale', type=float, default=None, help="'dirichlet': the scale of the schedule")
     parser.add_argument('--input', type=str, choices=INPUTS, default='sufficient',
                         help="Denoiser input: the noisy 'state' with the noise level, or the 'sufficient' statistics "
                              "(no time input: a 'sufficient' model can be sampled with any noising process)")
@@ -78,7 +78,7 @@ def parse_args():
     # sampling (sampling.*)
     # default None: the config's sampling.id is used, and falls back to the prior's own default if it does not apply
     parser.add_argument('--sampler', type=str, choices=['sid', 'diffusion', 'quantile_map'], default=None,
-                        help="'sid' sid (both priors), 'diffusion' ('marginal'), 'quantile_map' ('dirichlet')")
+                        help="'quantile_map' sid (both priors), 'diffusion' ('marginal'), 'quantile_map' ('dirichlet')")
     parser.add_argument('--greedy_last_step', type=bool, default=True,
                         help='Last step: the most likely class of each element instead of a draw')
     parser.add_argument('--temperature', type=float, default=1,
