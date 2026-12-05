@@ -9,4 +9,4 @@
 
 #SBATCH --time 48:00:00
 
-srun apptainer exec --nv --bind  ~/scratch/data graph.sif python3 ./main.py --data_dir  ~/scratch/data
+srun apptainer exec --nv --bind  /srv/beegfs/scratch/users/b/boget3/data graph.sif python3 ./main.py --data_dir /srv/beegfs/scratch/users/b/boget3/data
