@@ -13,12 +13,14 @@ same cached references, so their numbers are directly comparable.
 `dataset.py` downloads the SMILES files of qm9 and zinc250k and uses **the same split as ModeFlowGraph**: the fixed
 test indices of `test_idx_<dataset>.json`, and the validation molecules drawn from the training set with the same
 seeds (qm9: 1,000 with seed 42; zinc: 10,000 with seed 0). The molecules are canonicalized with RDKit, as the
-references are. `MOL_FORMER_DATA` points the data directory elsewhere (e.g. `../ModeFlowGraph/data`).
+references are. The data directory is `./data` by default; `--data_dir` (e.g. `--data_dir /scratch/data` on a cluster)
+or the `MOL_FORMER_DATA` environment variable points it elsewhere (e.g. `../ModeFlowGraph/data`). The raw files are
+downloaded there on first use, and the graphs and reference statistics are cached there.
 
 `graph/data.py` parses and kekulizes each canonical SMILES; RDKit numbers the atoms in their order in the string, so
 node i is the i-th atom of the canonical SMILES before any reordering. Node classes: the heavy atoms (qm9: C N O F;
 zinc: C N O F P S Cl Br I), edge classes: none, single, double, triple. Formal charges are dropped, as in
-ModeFlowGraph. The graphs are cached in `data/<dataset>/graphs[_<order>].pt`.
+ModeFlowGraph. The graphs are cached in `<data_dir>/<dataset>/graphs[_<order>].pt`.
 
 ## Model
 

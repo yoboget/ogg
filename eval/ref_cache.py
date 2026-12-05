@@ -20,9 +20,15 @@ _memory = {}
 DATA_ROOT = os.environ.get('MOL_FORMER_DATA', './data')
 
 
+def set_data_root(path):
+    """Use `path` as the data directory (main.py --data_dir), instead of $MOL_FORMER_DATA or ./data."""
+    global DATA_ROOT
+    DATA_ROOT = path
+
+
 def raw_dir(dataset):
-    """Directory of the raw files of a dataset (the smiles csv and the test indices), $MOL_FORMER_DATA/<dataset>/raw.
-    Set MOL_FORMER_DATA to reuse another repository's data directory."""
+    """Directory of the raw files of a dataset (the smiles csv and the test indices), <data root>/<dataset>/raw.
+    The data root is --data_dir, else $MOL_FORMER_DATA (e.g. another repository's data directory), else ./data."""
     return os.path.join(DATA_ROOT, dataset, 'raw')
 
 

@@ -3,6 +3,7 @@ Entry point of the graph version: a denoising model over molecular graphs whose 
 their position in the canonical SMILES (graph/model.py), trained and evaluated as ModeFlowGraph.
 
     python main.py --dataset qm9 --work_type train --prior dirichlet --input sufficient
+    python main.py --dataset qm9 --data_dir /scratch/data
     python main.py --dataset qm9 --work_type sample --model_dir <checkpoint dir> --sampler quantile_map --T 64
 
 The options override config/graph_<dataset>.yaml when given.
@@ -16,6 +17,7 @@ import wandb
 import yaml
 from easydict import EasyDict as edict
 
+from eval.ref_cache import DATA_ROOT, set_data_root
 from graph.data import get_graph_dataset
 from graph.noising import PRIORS
 from graph.model import INPUTS
@@ -27,6 +29,9 @@ from graph.trainer import GraphTrainer, load_graph_model
 def parse_args():
     parser = argparse.ArgumentParser()
     parser.add_argument('--dataset', type=str, default='qm9', help='Name of the dataset. Available: qm9, zinc')
+    parser.add_argument('--data_dir', type=str, default=DATA_ROOT,
+                        help='Data directory: the raw files are downloaded to <data_dir>/<dataset>/raw on first use, and '
+                             'the graphs and reference statistics are cached there (default: $MOL_FORMER_DATA or ./data)')
     parser.add_argument('--work_type', type=str, default='train', help='Options: train or sample')
     parser.add_argument('--wandb', type=str, default='no', help='If W&B is online (on), offline (off) or disabled (no)')
     parser.add_argument('--model_dir', type=str, default=None, help='work_type sample: directory of the trained model')
@@ -109,6 +114,7 @@ def run_name(config):
 
 def main():
     args = parse_args()
+    set_data_root(args.data_dir)
     mode = {'no': 'disabled', 'on': 'online', 'off': 'offline'}.get(args.wandb, args.wandb)
     config = edict(yaml.load(open(f'./config/graph_{args.dataset}.yaml'), Loader=yaml.FullLoader))
     config.dataset, config.work_type = args.dataset, args.work_type
