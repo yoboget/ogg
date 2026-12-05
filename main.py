@@ -28,7 +28,7 @@ from graph.trainer import GraphTrainer, load_graph_model
 
 def parse_args():
     parser = argparse.ArgumentParser()
-    parser.add_argument('--dataset', type=str, default='qm9', help='Name of the dataset. Available: qm9, zinc')
+    parser.add_argument('--dataset', type=str, default='zinc', help='Name of the dataset. Available: qm9, zinc')
     parser.add_argument('--data_dir', type=str, default=DATA_ROOT,
                         help='Data directory: the raw files are downloaded to <data_dir>/<dataset>/raw on first use, and '
                              'the graphs and reference statistics are cached there (default: $MOL_FORMER_DATA or ./data)')
@@ -40,7 +40,7 @@ def parse_args():
     parser.add_argument('--n_samples', type=int, default=None,
                         help='work_type sample: number of graphs to generate (default: log.n_samples_generation)')
     # noising process (model.*)
-    parser.add_argument('--prior', type=str, choices=PRIORS, default='marginal',
+    parser.add_argument('--prior', type=str, choices=PRIORS, default='dirichlet',
                         help="'dirichlet' (discrete diffusion to the class marginals) or 'dirichlet'")
     parser.add_argument('--schedule', type=str, choices=['cosine', 'linear', 'sparse'], default='cosine',
                         help="'marginal': alpha_bar(t) = cos(pi (1 - t) / 2)^schedule_c ('cosine') or t ('linear'). "
@@ -77,7 +77,8 @@ def parse_args():
                              'that the denoiser cannot rely on the direction of the order (default: the config)')
     # sampling (sampling.*)
     # default None: the config's sampling.id is used, and falls back to the prior's own default if it does not apply
-    parser.add_argument('--sampler', type=str, choices=['sid', 'diffusion', 'quantile_map'], default=None,
+    parser.add_argument('--sampler', type=str, choices=['sid', 'diffusion', 'quantile_map'],
+                        default='sid',
                         help="'quantile_map' sid (both priors), 'diffusion' ('marginal'), 'quantile_map' ('dirichlet')")
     parser.add_argument('--greedy_last_step', type=bool, default=True,
                         help='Last step: the most likely class of each element instead of a draw')
