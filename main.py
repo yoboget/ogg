@@ -46,7 +46,7 @@ def parse_args():
                         help="'marginal': alpha_bar(t) = cos(pi (1 - t) / 2)^schedule_c ('cosine') or t ('linear'). "
                              "'dirichlet': Dir(1 + alpha(t) z_1) with alpha(t) = -scale log(1 - t) ('cosine') or "
                              "scale t ('linear'), or Dir(z_1 + (1 - t)^scale (1 - z_1)) ('sparse')")
-    parser.add_argument('--schedule_c', type=float, default=2, help="'marginal', cosine: the exponent c")
+    parser.add_argument('--schedule_c', type=float, default=0.5, help="'marginal', cosine: the exponent c")
     parser.add_argument('--dirichlet_scale', type=float, default=3, help="'dirichlet': the scale of the schedule")
     parser.add_argument('--input', type=str, choices=INPUTS, default='sufficient',
                         help="Denoiser input: the noisy 'state' with the noise level, or the 'sufficient' statistics "

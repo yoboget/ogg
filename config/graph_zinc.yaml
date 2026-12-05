@@ -6,7 +6,7 @@ training:
 model:
   prior: dirichlet          # 'marginal' or 'dirichlet'
   schedule: cosine          # 'cosine', 'linear' ('sparse': dirichlet only)
-  schedule_c: 2.            # marginal, cosine: alpha_bar(t) = cos(pi (1 - t) / 2)^c
+  schedule_c: .5            # marginal, cosine: alpha_bar(t) = cos(pi (1 - t) / 2)^c
   dirichlet_scale: 3.       # dirichlet: scale of alpha(t)
   input: sufficient         # 'state' or 'sufficient'
   T: 128                    # sampling steps
@@ -21,7 +21,7 @@ model:
   n_layers: 8
   mlp_n_layers: 3
   n_heads: 16
-  rrwp: true                 # extra features: random walk probabilities of the noisy graph (node + edge)
+  rrwp: false                 # extra features: random walk probabilities of the noisy graph (node + edge)
   rrwp_k: 5                  # rrwp: number of random walk steps
 
 sampling:
