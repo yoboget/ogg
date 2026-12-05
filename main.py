@@ -33,7 +33,7 @@ def parse_args():
                         help='Data directory: the raw files are downloaded to <data_dir>/<dataset>/raw on first use, and '
                              'the graphs and reference statistics are cached there (default: $MOL_FORMER_DATA or ./data)')
     parser.add_argument('--work_type', type=str, default='train', help='Options: train or sample')
-    parser.add_argument('--wandb', type=str, default='no', help='If W&B is online (on), offline (off) or disabled (no)')
+    parser.add_argument('--wandb', type=str, default='on', help='If W&B is online (on), offline (off) or disabled (no)')
     parser.add_argument('--model_dir', type=str, default=None, help='work_type sample: directory of the trained model')
     parser.add_argument('--model_file', type=str, default='best_run_fcd_ema.pt',
                         help='--model_dir: the checkpoint file, e.g. best_run_fcd_ema.pt or last.pt')
