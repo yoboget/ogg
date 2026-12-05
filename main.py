@@ -40,7 +40,8 @@ def parse_args():
     parser.add_argument('--n_samples', type=int, default=None,
                         help='work_type sample: number of graphs to generate (default: log.n_samples_generation)')
     # noising process (model.*)
-    parser.add_argument('--prior', type=str, choices=PRIORS, default='marginal',
+    parser.add_argument('--prior', type=str, choices=PRIORS,
+                        default='marginal',
                         help="'marginal' (discrete diffusion to the class marginals) or 'dirichlet'")
     parser.add_argument('--schedule', type=str, choices=['cosine', 'linear', 'sparse'], default='cosine',
                         help="'marginal': alpha_bar(t) = cos(pi (1 - t) / 2)^schedule_c ('cosine') or t ('linear'). "
