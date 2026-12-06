@@ -41,14 +41,14 @@ def parse_args():
                         help='work_type sample: number of graphs to generate (default: log.n_samples_generation)')
     # noising process (model.*)
     parser.add_argument('--prior', type=str, choices=PRIORS,
-                        default='marginal',
+                        default='dirichlet',
                         help="'marginal' (discrete diffusion to the class marginals) or 'dirichlet'")
     parser.add_argument('--schedule', type=str, choices=['cosine', 'linear', 'sparse'], default='cosine',
                         help="'marginal': alpha_bar(t) = cos(pi (1 - t) / 2)^schedule_c ('cosine') or t ('linear'). "
                              "'dirichlet': Dir(1 + alpha(t) z_1) with alpha(t) = -scale log(1 - t) ('cosine') or "
                              "scale t ('linear'), or Dir(z_1 + (1 - t)^scale (1 - z_1)) ('sparse')")
     parser.add_argument('--schedule_c', type=float, default=0.5, help="'marginal', cosine: the exponent c")
-    parser.add_argument('--dirichlet_scale', type=float, default=None, help="'dirichlet': the scale of the schedule")
+    parser.add_argument('--dirichlet_scale', type=float, default=6, help="'dirichlet': the scale of the schedule")
     parser.add_argument('--input', type=str, choices=INPUTS, default='sufficient',
                         help="Denoiser input: the noisy 'state' with the noise level, or the 'sufficient' statistics "
                              "(no time input: a 'sufficient' model can be sampled with any noising process)")
